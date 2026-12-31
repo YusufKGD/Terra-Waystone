@@ -4,18 +4,26 @@
   <p><strong>Standalone XP &amp; optional Energy Waystones for <a href="https://github.com/xenondevs/Nova">Nova</a> on Paper servers.</strong></p>
 
   <p>
+    <a href="https://modrinth.com/plugin/terra-waystones">
+      <img src="https://img.shields.io/badge/Download%20on-Modrinth-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white" alt="Download on Modrinth" />
+    </a>
+  </p>
+
+  <p>
+    <a href="https://modrinth.com/plugin/terra-waystones">
+      <img src="https://img.shields.io/modrinth/dt/terra-waystones?style=flat-square&logo=modrinth&label=downloads&color=1bd96a" alt="Modrinth Downloads" />
+    </a>
+    <a href="https://modrinth.com/plugin/terra-waystones">
+      <img src="https://img.shields.io/modrinth/v/terra-waystones?style=flat-square&logo=modrinth&label=modrinth&color=1bd96a" alt="Modrinth Version" />
+    </a>
     <a href="https://github.com/YusufKGD/Terra-Waystone/stargazers">
       <img src="https://img.shields.io/github/stars/YusufKGD/Terra-Waystone?style=flat-square&logo=github" alt="GitHub Stars" />
     </a>
     <a href="LICENSE">
-      <img src="https://img.shields.io/github/license/YusufKGD/Terra-Waystone?style=flat-square" alt="License: GPL-3.0" />
+      <img src="https://img.shields.io/github/license/YusufKGD/Terra-Waystone?style=flat-square&logo=github" alt="License: GPL-3.0" />
     </a>
     <img src="https://img.shields.io/badge/Minecraft-26.4.1-brightgreen?style=flat-square" alt="Minecraft 26.4.1" />
     <img src="https://img.shields.io/badge/Nova-0.26.x-blueviolet?style=flat-square" alt="Nova 0.26.x" />
-  </p>
-
-  <p>
-    <em>Pre-built downloads are distributed exclusively on <strong>Modrinth</strong> (link coming soon).</em>
   </p>
 </div>
 
@@ -97,10 +105,10 @@ Standard Nova block configs are generated in `plugins/TerraWaystones/configs/`:
 
 > [!IMPORTANT]
 > **Pre-built JAR files are NOT uploaded to GitHub Releases.**
-> Please download official builds exclusively from **Modrinth** *(page link will be added here once published)*.
+> Please download official builds exclusively from [**Modrinth**](https://modrinth.com/plugin/terra-waystones).
 
 1. Install [**Nova**](https://modrinth.com/plugin/nova-framework) on your Paper `26.4.1` server and start it once.
-2. Download the latest `TerraWaystones-<version>+Nova-0.26.jar` from **Modrinth**.
+2. Download the latest `TerraWaystones-<version>+Nova-0.26.jar` from [**Modrinth**](https://modrinth.com/plugin/terra-waystones).
 3. Place the JAR into your server's `plugins/` folder alongside Nova (plus optional `Simple_Upgrades` / `Machines` / `Logistics`).
 4. Restart your server so Nova rebuilds and serves the updated resource pack.
 
