@@ -1,0 +1,46 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Terra Waystone
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the details below so we can reproduce and fix it quickly.
+
+  - type: input
+    id: versions
+    attributes:
+      label: Server, Nova & Addon Versions
+      description: Output of `/version`, Nova version, TerraWaystones version, and whether Machines / Simple_Upgrades are installed.
+      placeholder: "Paper 26.4.1-94, Nova 0.26.0-alpha.2, TerraWaystones 1.0.0 (Machines: yes/no, Simple_Upgrades: yes/no)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what happened and what you expected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Step-by-step instructions to reproduce the issue.
+      placeholder: |
+        1. Place a Waystone
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console logs / screenshots
+      description: Paste any relevant console errors, stack traces, or links to screenshots.
+      render: shell
+    validations:
+      required: false

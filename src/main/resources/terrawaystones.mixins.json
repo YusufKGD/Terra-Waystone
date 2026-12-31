@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.terramonic.waystones.mixin",
+  "mixins": [
+    "WaystoneHopperMixin"
+  ],
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  }
+}

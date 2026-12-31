@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "terrawaystones:item/ender_pearl_ghost"
+  }
+}

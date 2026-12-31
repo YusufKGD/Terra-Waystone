@@ -1,0 +1,17 @@
+{
+  "failSilently": true,
+  "result": "terrawaystones:energy_waystone",
+  "shape": [
+    "afa",
+    "cwc",
+    "brb"
+  ],
+  "ingredients": {
+    "a": "minecraft:amethyst_shard",
+    "f": "machines:advanced_machine_frame",
+    "c": "minecraft:copper_ingot",
+    "w": "terrawaystones:waystone",
+    "b": "minecraft:copper_block",
+    "r": "minecraft:redstone_block"
+  }
+}

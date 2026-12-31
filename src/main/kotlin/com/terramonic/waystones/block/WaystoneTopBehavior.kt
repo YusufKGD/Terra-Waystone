@@ -1,0 +1,65 @@
+﻿package com.terramonic.waystones.block
+
+import com.terramonic.waystones.registry.ContextParamTypes
+import org.bukkit.block.Block
+import org.bukkit.inventory.ItemStack
+import org.bukkit.inventory.ItemType
+import xyz.xenondevs.nova.context.Context
+import xyz.xenondevs.nova.context.intention.BlockBreak
+import xyz.xenondevs.nova.context.intention.BlockInteract
+import xyz.xenondevs.nova.registry.RegistryEntry
+import xyz.xenondevs.nova.util.BlockUtils
+import xyz.xenondevs.nova.world.InteractionResult
+import xyz.xenondevs.nova.world.block.NovaBlockState
+import xyz.xenondevs.nova.world.block.behavior.BlockBehavior
+import xyz.xenondevs.nova.world.block.novaBlockState
+import xyz.xenondevs.nova.world.item.createItemStack
+
+class WaystoneTopBehavior(
+    private val pickItem: () -> RegistryEntry.Paper<ItemType>
+) : BlockBehavior {
+
+    override fun use(block: Block, state: NovaBlockState, ctx: Context<BlockInteract>): InteractionResult {
+        val baseBlock = block.getRelative(0, -1, 0)
+        val baseState = baseBlock.novaBlockState
+        if (baseState != null) {
+            val baseCtx = Context.intention(BlockInteract)
+                .param(BlockInteract.BLOCK, baseBlock)
+                .param(BlockInteract.BLOCK_STATE, baseState)
+                .param(BlockInteract.SOURCE_ENTITY, ctx[BlockInteract.SOURCE_ENTITY])
+                .param(BlockInteract.CLICKED_BLOCK_FACE, ctx[BlockInteract.CLICKED_BLOCK_FACE])
+                .param(BlockInteract.HELD_ITEM_STACK, ctx[BlockInteract.HELD_ITEM_STACK])
+                .param(BlockInteract.HELD_HAND, ctx[BlockInteract.HELD_HAND])
+                .build()
+
+            return WaystoneBehavior.handleUse(baseBlock, baseCtx)
+        }
+
+        return InteractionResult.Pass
+    }
+
+    override fun handleBreak(block: Block, state: NovaBlockState, ctx: Context<BlockBreak>) {
+        if (ctx[ContextParamTypes.WAYSTONE_RECURSIVE])
+            return
+
+        val bottomBlock = block.getRelative(0, -1, 0)
+        val sectionCtx = Context.intention(BlockBreak)
+            .param(BlockBreak.BLOCK, bottomBlock)
+            .param(BlockBreak.SOURCE_ENTITY, ctx[BlockBreak.SOURCE_ENTITY])
+            .param(BlockBreak.SOURCE_TILE_ENTITY, ctx[BlockBreak.SOURCE_TILE_ENTITY])
+            .param(BlockBreak.SOURCE_LOCATION, ctx[BlockBreak.SOURCE_LOCATION])
+            .param(BlockBreak.TOOL_ITEM_STACK, ctx[BlockBreak.TOOL_ITEM_STACK])
+            .param(BlockBreak.HELD_ITEM_STACK, ctx[BlockBreak.HELD_ITEM_STACK])
+            .param(BlockBreak.BLOCK_DROPS, ctx[BlockBreak.BLOCK_DROPS])
+            .param(BlockBreak.BLOCK_STORAGE_DROPS, ctx[BlockBreak.BLOCK_STORAGE_DROPS])
+            .param(BlockBreak.BLOCK_BREAK_EFFECTS, ctx[BlockBreak.BLOCK_BREAK_EFFECTS])
+            .param(ContextParamTypes.WAYSTONE_RECURSIVE, true)
+            .build()
+        BlockUtils.breakBlockNaturally(sectionCtx)
+    }
+
+    override fun pickBlockCreative(block: Block, state: NovaBlockState, ctx: Context<BlockInteract>): ItemStack {
+        return pickItem().createItemStack()
+    }
+
+}

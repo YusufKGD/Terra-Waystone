@@ -1,0 +1,20 @@
+name: Feature Request
+description: Suggest a new feature or improvement for Terra Waystone
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Feature Description
+      description: Describe the feature or improvement you would like to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why would this be useful?
+      description: Explain the use case or gameplay benefit.
+    validations:
+      required: false

@@ -1,0 +1,15 @@
+{
+  "result": "terrawaystones:waystone",
+  "shape": [
+    "isi",
+    "qlq",
+    "ibi"
+  ],
+  "ingredients": {
+    "i": "minecraft:iron_ingot",
+    "s": "minecraft:smooth_stone_slab",
+    "q": "minecraft:quartz",
+    "l": "minecraft:lodestone",
+    "b": "minecraft:smooth_stone"
+  }
+}
