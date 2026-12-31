@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="icon.png" alt="Terra Waystone Logo" width="128" height="128" />
   <h1>Terra Waystone — Nova Addon</h1>
   <p><strong>Standalone XP &amp; optional Energy Waystones for <a href="https://github.com/xenondevs/Nova">Nova</a> on Paper servers.</strong></p>
 
